@@ -14,11 +14,11 @@ export function Login() {
   const { theme } = useTheme();
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
-    const success = login(username, password);
+    const success = await login(username, password);
     if (success) {
       navigate('/admin');
     } else {
